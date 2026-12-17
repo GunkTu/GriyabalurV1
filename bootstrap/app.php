@@ -15,6 +15,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Situs diakses lewat Cloudflare Tunnel (HTTPS di luar, HTTP ke Nginx). Tanpa ini Laravel
+        // mengira request-nya http:// sehingga alamat Livewire/Filament memakai http:// dan login
+        // diblokir browser (mixed content). Server hanya terjangkau lewat tunnel dan jaringan rumah.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'cms' => EnsureCmsEditor::class,
             'maintenance' => MaintenanceMode::class,

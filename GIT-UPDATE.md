@@ -29,6 +29,11 @@ Kalau jendela login tidak muncul, buat **Personal Access Token** di GitHub (Sett
 
 ## 2. Update rutin (setiap selesai mengubah kode)
 
+Kalau ada perubahan **CSS, JS, atau tampilan (file `.blade.php`)**, bangun ulang aset dulu di komputer ini. Hasilnya (`public/build`) ikut di Git, jadi server tidak perlu Node.js:
+```bash
+npm run build
+```
+
 ```bash
 git status                       # lihat apa yang berubah
 git add .                        # siapkan semua perubahan
@@ -70,7 +75,6 @@ Update berikutnya:
 ```bash
 git pull
 composer install --no-dev --optimize-autoloader   # di server produksi
-npm install && npm run build                       # jika ada perubahan CSS/JS
 php artisan migrate --force                        # jika ada migrasi baru
 php artisan optimize:clear
 ```
@@ -79,7 +83,7 @@ Catatan untuk produksi:
 - Isi `.env` dengan `APP_ENV=production` dan `APP_DEBUG=false`.
 - Isi `APP_URL` dengan alamat situs yang sebenarnya.
 - Gunakan `ADMIN_PASSWORD` yang kuat.
-- Folder `public/build` **tidak** ikut di Git, jadi `npm run build` wajib dijalankan di server.
+- Folder `public/build` (hasil `npm run build`) **ikut di Git**. Server tidak perlu Node.js. Jangan lupa menjalankan `npm run build` di komputer pengembangan sebelum commit kalau CSS/JS berubah.
 
 ---
 
@@ -91,7 +95,6 @@ Sudah diatur di `.gitignore`. Pastikan `git status` tidak menampilkan:
 | --- | --- |
 | `.env` | berisi kata sandi database dan kunci aplikasi |
 | `vendor/`, `node_modules/` | dibuat ulang dengan `composer install` dan `npm install` |
-| `public/build/` | hasil `npm run build` |
 | `public/uploads/` | foto, video, dan PDF yang diunggah lewat CMS (isi situs, bukan kode) |
 | `storage/` (log, sesi, cache) | data sementara |
 
@@ -127,4 +130,4 @@ Hindari `git push --force` dan `git reset --hard` kecuali benar-benar paham damp
 - **Konflik saat `git pull`**: buka berkas yang ditandai `<<<<<<<`, pilih isi yang benar, hapus tanda konflik. Lalu `git add .` dan `git commit`.
 - **`Authentication failed`**: login ulang lewat browser, atau pakai Personal Access Token baru.
 - **Berkas besar ditolak (di atas 100 MB)**: GitHub membatasi ukuran berkas. Jangan commit video besar atau cadangan database. Simpan di luar Git.
-- **Perubahan CSS/JS tidak tampil di server**: lupa `npm run build`, atau cache lama. Jalankan `php artisan optimize:clear`.
+- **Perubahan CSS/JS tidak tampil di server**: lupa `npm run build` di komputer pengembangan sebelum commit, atau cache lama. Jalankan `php artisan optimize:clear`.

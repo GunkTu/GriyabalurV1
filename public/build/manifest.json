@@ -1,0 +1,45 @@
+{
+  "_module.esm-CA46lzfU.js": {
+    "file": "assets/module.esm-CA46lzfU.js",
+    "name": "module.esm"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-KPQHOJ4U.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/editor.css": {
+    "file": "assets/editor-BSuqvNIw.css",
+    "name": "editor",
+    "names": [
+      "editor.css"
+    ],
+    "src": "resources/css/editor.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-lCiG53Eg.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_module.esm-CA46lzfU.js"
+    ],
+    "dynamicImports": [
+      "resources/js/editor.js"
+    ]
+  },
+  "resources/js/editor.js": {
+    "file": "assets/editor-DiZ-3GV_.js",
+    "name": "editor",
+    "src": "resources/js/editor.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_module.esm-CA46lzfU.js"
+    ]
+  }
+}
