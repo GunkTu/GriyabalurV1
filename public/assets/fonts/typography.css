@@ -1,0 +1,25 @@
+/* Mertasari v4 | Muat dari /assets/fonts/typography.css */
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("./LibreBaskerville-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ranade";
+  src: url("./Ranade-Variable.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --heading: "Libre Baskerville", Georgia, serif;
+  --sans: "Ranade", system-ui, sans-serif;
+  font-synthesis: none;
+}
+body, button, input, select, textarea { font-family: var(--sans); }
+body { font-weight: 400; }
+h1, h2, .brand-name { font-family: var(--heading); font-weight: 400; }
+h3, button, .cta, nav a { font-family: var(--sans); font-weight: 500; }
+h1, h2, h3, em, i, address { font-style: normal; }

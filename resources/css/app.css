@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* Public site styles (design.md). Fonts come from /assets/fonts/typography.css,
+   linked in the layout, so no @font-face here. */
+@import './site.css';
